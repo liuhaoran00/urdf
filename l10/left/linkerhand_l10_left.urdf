@@ -19,8 +19,8 @@
         iyy="0.00012926288517179"
         iyz="2.33887125852557E-06"
         izz="7.7154522927083E-05" />
-    </inertial>
-    <visual>
+ </inertial>
+    		<visual>
       <origin
         xyz="0 0 0"
         rpy="0 0 0" />
