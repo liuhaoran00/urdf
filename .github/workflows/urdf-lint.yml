@@ -1,0 +1,41 @@
+name: URDF lint
+
+on:
+  pull_request:
+  push:
+    paths:
+      - "**/*.urdf"
+      - ".github/workflows/urdf-lint.yml"
+
+jobs:
+  urdf-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install linters
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y liburdfdom-tools libxml2-utils
+
+      - name: XML well-formedness (xmllint)
+        run: |
+          set -euo pipefail
+          files=$(git ls-files '*.urdf')
+          if [ -z "$files" ]; then
+            echo "No .urdf files found"
+            exit 0
+          fi
+          for f in $files; do
+            echo "==> xmllint $f"
+            xmllint --noout "$f"
+          done
+
+      - name: URDF parse (check_urdf)
+        run: |
+          set -euo pipefail
+          for f in $(git ls-files '*.urdf'); do
+            echo "==> check_urdf $f"
+            check_urdf "$f"
+          done
+
